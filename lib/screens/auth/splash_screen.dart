@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:learnflow/constants/app_colors.dart';
-import 'package:learnflow/screens/onboading_screen.dart';
+import 'package:learnflow/screens/auth/onboading_screen.dart';
 
 // First screen the user sees when opening the app, shows our logo then moves to onboarding
 class SplashScreen extends StatefulWidget {

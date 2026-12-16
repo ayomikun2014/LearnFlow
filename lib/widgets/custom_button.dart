@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:learnflow/constants/app_colors.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 // Reusable button we share across onboarding, login, and register screens
 class CustomButton extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;
   final bool isLoading;
+  final Widget? loadingIndicator;
   final Color? backgroundColor;
   final Color? foregroundColor;
   final double width;
@@ -18,6 +20,7 @@ class CustomButton extends StatelessWidget {
     required this.text,
     required this.onPressed,
     this.isLoading = false,
+    this.loadingIndicator,
     this.backgroundColor,
     this.foregroundColor,
     this.width = double.infinity,
@@ -42,7 +45,7 @@ class CustomButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: bgColor,
           foregroundColor: fgColor,
-          disabledBackgroundColor: bgColor.withValues(alpha: 0.5),
+          disabledBackgroundColor: bgColor.withValues(alpha: 0.75),
           disabledForegroundColor: fgColor.withValues(alpha: 0.7),
           elevation: 0,
           shape: RoundedRectangleBorder(
@@ -51,14 +54,11 @@ class CustomButton extends StatelessWidget {
         ),
         // Show a spinner when loading, otherwise show the button text (and optional icon)
         child: isLoading
-            ? SizedBox(
-                width: 22,
-                height: 22,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.5,
-                  color: fgColor,
-                ),
-              )
+            ? (loadingIndicator ??
+                  LoadingAnimationWidget.staggeredDotsWave(
+                    color: fgColor,
+                    size: 28,
+                  ))
             : Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,

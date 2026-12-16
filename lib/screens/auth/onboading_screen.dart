@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:learnflow/constants/app_colors.dart';
 import 'package:learnflow/constants/onboarding_data.dart';
+import 'package:learnflow/screens/auth/login_screen.dart';
 import 'package:learnflow/widgets/custom_button.dart';
 import 'package:learnflow/widgets/onboarding_item.dart';
 import 'package:learnflow/widgets/page_indicator.dart';
@@ -44,8 +45,9 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
 
   // Runs when onboarding is done or skipped (will go to Login page once built)
   void _finishOnboarding() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Login page coming soon')),
+    Navigator.pushReplacement(
+      context,
+      (MaterialPageRoute(builder: (context) => LoginScreen())),
     );
   }
 
